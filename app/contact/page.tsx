@@ -33,6 +33,11 @@ export default function Contact() {
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || "Could not send message")
+      if (typeof window !== "undefined") {
+        const target = window as Window & { dataLayer?: Record<string, unknown>[] }
+        target.dataLayer = target.dataLayer || []
+        target.dataLayer.push({ event: "lead_submit", project: "portfolio", source: "contact_form" })
+      }
       toast({
         title: "Message sent!",
         description: result.emailSent ? "Thank you — I received your message and will get back to you soon." : "Thank you — your message was saved and I will get back to you soon.",

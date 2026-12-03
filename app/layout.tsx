@@ -7,9 +7,11 @@ import { Analytics } from '@vercel/analytics/react'
 import Script from "next/script"
 import { ResumeVisitTracker } from "@/components/resume-visit-tracker"
 import { AnalyticsTracker } from "@/components/analytics-tracker"
+import GoogleTagManager from "@/components/GoogleTagManager"
 import { siteConfig } from "@/lib/site"
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MFWNWZ3"
 const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || "OE9ex51BAreiF_rJP_7G1AU6FH7Ynu7MprldDn6QV_o"
 const OG_IMAGE = "/og.png"
 const OG_ALT = "Abhishek Raj — AI-native engineering, agents, and production software."
@@ -114,6 +116,7 @@ export default function RootLayout({
         ) : null}
         <ResumeVisitTracker />
         <AnalyticsTracker />
+        <GoogleTagManager gtmId={GTM_ID} />
       </body>
     </html>
   )
