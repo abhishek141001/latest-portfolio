@@ -4,7 +4,6 @@ const allProjects = [
     description: "A macOS notch companion and iPhone app that shows which AI coding agents are working, waiting for input, or ready for review, with session logs, live terminal context, and remote controls.",
     technologies: ["SwiftUI", "macOS", "iOS", "AI Agents", "Realtime"],
     liveUrl: "https://www.purrvio.space",
-    githubUrl: "https://github.com/abhishek141001/agent-manager",
   },
   {
     title: "FindMyFlat",
