@@ -1,6 +1,24 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-export const metadata: Metadata = { title: 'Editorial Approach and Corrections', description: 'How the AI engineering guides use primary sources, illustrative examples, AI assistance, and corrections.', alternates: { canonical: '/blog/editorial-policy' } }
+export const metadata: Metadata = {
+  title: 'Editorial Approach and Corrections',
+  description: 'How the AI engineering guides use primary sources, illustrative examples, AI assistance, and corrections.',
+  alternates: { canonical: '/blog/editorial-policy' },
+  openGraph: {
+    title: 'Editorial Approach and Corrections',
+    description: 'How the AI engineering guides use primary sources, illustrative examples, AI assistance, and corrections.',
+    url: '/blog/editorial-policy',
+    type: 'article',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Abhishek Raj — editorial approach.' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@ojhaabhishekraj',
+    title: 'Editorial Approach and Corrections',
+    description: 'How the AI engineering guides use primary sources, illustrative examples, AI assistance, and corrections.',
+    images: ['/og.png'],
+  },
+}
 export default function EditorialPolicy() {
   return <article className="blog-content mx-auto max-w-3xl px-4 py-12">
     <Link href="/blog">Back to the blog</Link>

@@ -9,6 +9,11 @@ import { ResumeVisitTracker } from "@/components/resume-visit-tracker"
 import { AnalyticsTracker } from "@/components/analytics-tracker"
 import { siteConfig } from "@/lib/site"
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
+const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || "OE9ex51BAreiF_rJP_7G1AU6FH7Ynu7MprldDn6QV_o"
+const OG_IMAGE = "/og.png"
+const OG_ALT = "Abhishek Raj — AI-native engineering, agents, and production software."
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -24,10 +29,16 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteConfig.url,
     siteName: 'Abhishek Raj',
+    title: 'Abhishek Raj | Software Developer',
+    description: siteConfig.description,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
   },
   twitter: {
     card: 'summary_large_image',
     creator: siteConfig.xHandle,
+    title: 'Abhishek Raj | Software Developer',
+    description: siteConfig.description,
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -42,7 +53,7 @@ export const metadata: Metadata = {
   },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google: GOOGLE_VERIFICATION,
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
 }
@@ -90,6 +101,17 @@ export default function RootLayout({
           </div>
         </Providers>
         <Analytics />
+        {GA_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        ) : null}
         <ResumeVisitTracker />
         <AnalyticsTracker />
       </body>

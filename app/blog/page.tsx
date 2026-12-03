@@ -13,6 +13,14 @@ export const metadata: Metadata = {
     description: "Practical AI engineering guides on agent architecture, orchestration, RAG, evaluation, security, and production reliability by Abhishek Raj.",
     url: "/blog",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abhishek Raj — AI engineering guides." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@ojhaabhishekraj",
+    title: "AI Engineering and Agent Systems Guides",
+    description: "Practical AI engineering guides on agent architecture, orchestration, RAG, evaluation, security, and production reliability by Abhishek Raj.",
+    images: ["/og.png"],
   },
   alternates: {
     canonical: "/blog",

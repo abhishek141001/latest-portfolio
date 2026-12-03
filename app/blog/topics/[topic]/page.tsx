@@ -11,7 +11,7 @@ export const generateStaticParams = () => topicClusters.filter(topic => blogs.so
 export function generateMetadata({ params }: { params: { topic: string } }): Metadata {
   const topic = topicClusters.find(topic => topic.slug === params.topic)
   if (!topic) return { title: "Topic not found", robots: { index: false } }
-  return { title: `${topic.title} Guides`, description: topic.description, alternates: { canonical: `/blog/topics/${topic.slug}` }, openGraph: { title: `${topic.title} Guides`, description: topic.description, url: `/blog/topics/${topic.slug}`, type: 'website' } }
+  return { title: `${topic.title} Guides`, description: topic.description, alternates: { canonical: `/blog/topics/${topic.slug}` }, openGraph: { title: `${topic.title} Guides`, description: topic.description, url: `/blog/topics/${topic.slug}`, type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: `${topic.title} guides by Abhishek Raj.` }] }, twitter: { card: 'summary_large_image', creator: '@ojhaabhishekraj', title: `${topic.title} Guides`, description: topic.description, images: ['/og.png'] } }
 }
 export default function TopicPage({ params }: { params: { topic: string } }) {
   const topic = topicClusters.find(topic => topic.slug === params.topic)
