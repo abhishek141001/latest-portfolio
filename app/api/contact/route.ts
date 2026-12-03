@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
 import { getDb, isMongoConfigured } from "@/lib/mongodb"
+import { forwardToCrm } from "@/lib/crm"
 
 const contactSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -41,6 +42,32 @@ export async function POST(request: Request) {
       emailSent = !email.error
       await db.collection("contact_submissions").updateOne({ _id: result.insertedId }, { $set: { emailSent } })
     }
+
+    const referer = request.headers.get("referer") || ""
+    let utm: Record<string, string | undefined> = {}
+    try {
+      const parsed = new URL(referer)
+      utm = {
+        utm_source: parsed.searchParams.get("utm_source") || undefined,
+        utm_medium: parsed.searchParams.get("utm_medium") || undefined,
+        utm_campaign: parsed.searchParams.get("utm_campaign") || undefined,
+        utm_content: parsed.searchParams.get("utm_content") || undefined,
+        utm_term: parsed.searchParams.get("utm_term") || undefined,
+      }
+    } catch {
+      // No referer or not a URL.
+    }
+
+    await forwardToCrm({
+      project: "portfolio",
+      source: "contact_form",
+      name: input.name,
+      email: input.email,
+      message: input.message,
+      landing_page: referer || undefined,
+      ...utm,
+      metadata: { subject: input.subject, email_sent: emailSent },
+    })
 
     return NextResponse.json({ ok: true, emailSent })
   } catch (error) {
