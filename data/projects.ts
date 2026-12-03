@@ -1,5 +1,12 @@
 const allProjects = [
   {
+    title: "Purrvio",
+    description: "A macOS notch companion and iPhone app that shows which AI coding agents are working, waiting for input, or ready for review, with session logs, live terminal context, and remote controls.",
+    technologies: ["SwiftUI", "macOS", "iOS", "AI Agents", "Realtime"],
+    liveUrl: "https://www.purrvio.space",
+    githubUrl: "https://github.com/abhishek141001/agent-manager",
+  },
+  {
     title: "FindMyFlat",
     description: "A Gurugram rental-matching product that automates listing scraping and filtering to send fresh daily recommendations based on budget, commute, metro access, and monsoon-risk context.",
     technologies: ["Next.js", "TypeScript", "Browser Automation", "Neon", "Resend"],
@@ -68,12 +75,13 @@ const allProjects = [
 ]
 
 const projectPriority: Record<string, number> = {
-  StackContext: 0,
-  Scrible: 1,
-  FindMyFlat: 2,
-  "claude-says": 3,
-  "Terminal Coffee": 4,
-  "Awaaz Delhi": 5,
+  Purrvio: 0,
+  StackContext: 1,
+  Scrible: 2,
+  FindMyFlat: 3,
+  "claude-says": 4,
+  "Terminal Coffee": 5,
+  "Awaaz Delhi": 6,
 }
 
 export const projects = allProjects.sort((a, b) => {

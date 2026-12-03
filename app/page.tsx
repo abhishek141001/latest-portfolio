@@ -23,6 +23,7 @@ const work = [
 ]
 
 const featuredProjectTitles = new Set([
+  "Purrvio",
   "StackContext",
   "Scrible",
   "FindMyFlat",
